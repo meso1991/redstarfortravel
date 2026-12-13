@@ -140,7 +140,7 @@ const translations = {
         stat_visas_title: "التأشيرات",
         stat_visas_text: "موافقات أمنية وتأشيرات دخول سريعة وموثوقة.",
         quick_search_title: "البحث السريع",
-        quick_search_text: "احصل على أفضل الأسعار والتوافر خلال ثوانٍ.",
+        quick_search_text: "أرسل تفاصيل رحلتك أو إقامتك لفريقنا عبر واتساب.",
         tab_flights: "الطيران",
         tab_hotels: "الفنادق",
         round_trip: "ذهاب وعودة",
@@ -158,7 +158,7 @@ const translations = {
         adults: "بالغين",
         kids: "أطفال",
         infants: "رضع",
-        search_flights_btn: "ابحث عن الرحلات",
+        search_flights_btn: "اطلب حجز الطيران عبر واتساب",
         hotel_dest_label: "المدينة أو الفندق",
         checkin_label: "تاريخ الدخول",
         checkout_label: "تاريخ الخروج",
@@ -170,7 +170,7 @@ const translations = {
         hotel_child_ages_placeholder: "مثال: 5, 9",
         hotel_nationality_label: "جنسية المسافر (رمز الدولة)",
         hotel_currency_label: "العملة",
-        search_hotels_btn: "ابحث عن الفنادق",
+        search_hotels_btn: "اطلب حجز الفندق عبر واتساب",
         featured_kicker: "أبرز الوجهات",
         featured_title: "الوجهات الأكثر طلباً لدى مسافرينا",
         featured_text: "خطوط طيران مباشرة وإقامات مريحة لأهم الوجهات الإقليمية والدولية.",
@@ -523,7 +523,7 @@ const translations = {
         stat_visas_title: "Visas",
         stat_visas_text: "Clear requirements with fast inquiry support.",
         quick_search_title: "Quick Search",
-        quick_search_text: "Compare your next move in a few seconds.",
+        quick_search_text: "Send your flight or hotel request to our team on WhatsApp.",
         tab_flights: "Flights",
         tab_hotels: "Hotels",
         round_trip: "Round Trip",
@@ -541,7 +541,7 @@ const translations = {
         adults: "Adults",
         kids: "Children",
         infants: "Infants",
-        search_flights_btn: "Search flights",
+        search_flights_btn: "Request flights on WhatsApp",
         hotel_dest_label: "Destination",
         checkin_label: "Check-in",
         checkout_label: "Check-out",
@@ -553,7 +553,7 @@ const translations = {
         hotel_child_ages_placeholder: "Example: 5, 9",
         hotel_nationality_label: "Guest nationality (country code)",
         hotel_currency_label: "Currency",
-        search_hotels_btn: "Search hotels",
+        search_hotels_btn: "Request a hotel on WhatsApp",
         featured_kicker: "Featured Destinations",
         featured_title: "Popular routes our travelers keep returning to.",
         featured_text: "Direct airline connections and curated stays for top regional and global destinations.",
@@ -964,18 +964,10 @@ function searchFlights() {
         return;
     }
 
-    const params = new URLSearchParams({
-        origin,
-        destination: dest,
-        departureDate: departure,
-        adults: String(adults),
-        children: String(kids),
-        infants: String(infants),
-        cabin,
-        currency
-    });
-    if (tripType === "round-trip" && returnDate) params.set("returnDate", returnDate);
-    window.location.href = `results.html?${params.toString()}`;
+    const message = language === "ar"
+        ? `*طلب حجز طيران جديد (RedStar Travel)*\n\n• *من:* ${origin}\n• *إلى:* ${dest}\n• *نوع الرحلة:* ${tripType === "round-trip" ? "ذهاب وعودة" : "ذهاب فقط"}\n• *تاريخ المغادرة:* ${departure}${tripType === "round-trip" ? `\n• *تاريخ العودة:* ${returnDate}` : ""}\n• *الدرجة:* ${cabin}\n• *المسافرون:* ${adults} بالغ، ${kids} طفل، ${infants} رضيع\n• *العملة:* ${currency}`
+        : `*New Flight Booking Request (RedStar Travel)*\n\n• *From:* ${origin}\n• *To:* ${dest}\n• *Trip type:* ${tripType === "round-trip" ? "Round trip" : "One way"}\n• *Departure:* ${departure}${tripType === "round-trip" ? `\n• *Return:* ${returnDate}` : ""}\n• *Cabin:* ${cabin}\n• *Passengers:* ${adults} adults, ${kids} children, ${infants} infants\n• *Currency:* ${currency}`;
+    openWhatsAppMessage(message);
 }
 
 // 2. معالجة طلب الفنادق
@@ -1019,18 +1011,10 @@ function searchHotels() {
         return;
     }
 
-    const params = new URLSearchParams({
-        destination,
-        checkin,
-        checkout,
-        rooms: String(rooms),
-        adults: String(adults),
-        children: String(children),
-        childAges: ages.join(","),
-        nationality,
-        currency
-    });
-    window.location.href = `hotel-results.html?${params.toString()}`;
+    const message = isArabicPage()
+        ? `*طلب حجز فندق جديد (RedStar Travel)*\n\n• *الوجهة:* ${destination}\n• *تاريخ الدخول:* ${checkin}\n• *تاريخ الخروج:* ${checkout}\n• *الغرف:* ${rooms}\n• *البالغون:* ${adults}\n• *الأطفال:* ${children}${ages.length ? ` (${ages.join("، ")})` : ""}\n• *جنسية المسافر:* ${nationality}\n• *العملة:* ${currency}`
+        : `*New Hotel Booking Request (RedStar Travel)*\n\n• *Destination:* ${destination}\n• *Check-in:* ${checkin}\n• *Check-out:* ${checkout}\n• *Rooms:* ${rooms}\n• *Adults:* ${adults}\n• *Children:* ${children}${ages.length ? ` (ages ${ages.join(", ")})` : ""}\n• *Guest nationality:* ${nationality}\n• *Currency:* ${currency}`;
+    openWhatsAppMessage(message);
 }
 
 // 3. إرسال طلب تأشيرة مخصصة
