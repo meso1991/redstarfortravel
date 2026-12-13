@@ -1271,6 +1271,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    document.querySelectorAll(".tab-btn[data-tab-target]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+            openTab(event, button.dataset.tabTarget);
+        });
+    });
+
+    document.querySelectorAll('input[name="trip-type"]').forEach((input) => {
+        input.addEventListener("change", () => {
+            toggleReturn(input.value === "round-trip");
+        });
+    });
+
+    document.getElementById("search-flights-button")?.addEventListener("click", searchFlights);
+    document.getElementById("search-hotels-button")?.addEventListener("click", searchHotels);
+
     startDestinationSlideshows();
     removeDeletedPageLinks();
     setupVisaWizard();
