@@ -937,7 +937,11 @@ function isArabicPage() {
 }
 
 function openWhatsAppMessage(message, phoneNumber = REDSTAR_WHATSAPP) {
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(url, '_blank');
+    if (!whatsappWindow) {
+        window.location.assign(url);
+    }
 }
 
 // 1. معالجة طلب الطيران
