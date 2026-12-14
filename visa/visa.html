@@ -63,8 +63,10 @@
                         <div class="form-grid wizard-form-grid">
                             <label class="input-box"><span data-i18n="visa_destination_label">Destination</span><select id="visa-destination" required><option value="" data-i18n="visa_destination_placeholder">Choose a destination</option></select></label>
                             <label class="input-box"><span data-i18n="visa_nationality_label">Nationality</span><select id="visa-nationality" required><option value="" data-i18n="visa_nationality_placeholder">Choose your nationality</option></select></label>
+                            <label class="input-box full" id="visa-other-nationality-box" hidden><span data-i18n="visa_other_nationality_label">Enter your nationality</span><input id="visa-other-nationality" type="text" maxlength="80" autocomplete="country-name" data-i18n-placeholder="visa_other_nationality_placeholder" placeholder="Nationality"></label>
                             <label class="input-box full"><span data-i18n="visa_service_label">Visa service</span><select id="visa-service" required disabled><option value="" data-i18n="visa_service_placeholder">Choose a destination first</option></select></label>
                             <label class="input-box full" id="visa-birth-year-box" hidden><span data-i18n="visa_birth_year_label">Applicant birth year as shown on the document</span><input id="visa-birth-year" type="number" min="1900" max="2026" inputmode="numeric"><small class="field-help" data-i18n="visa_birth_year_help">The price will appear after you enter the birth year.</small></label>
+                            <p class="field-help full" id="visa-price-preview" aria-live="polite" hidden></p>
                         </div>
                         <button class="button button-primary wizard-next" type="button" data-next-step="2" data-i18n="visa_continue">Continue</button>
                     </div>
@@ -76,11 +78,13 @@
                     </div>
 
                     <div class="wizard-panel" data-wizard-panel="3" hidden>
-                        <div class="wizard-panel-heading"><div><h3 data-i18n="visa_step3_title">Applicant details and documents</h3><p class="wizard-muted" data-i18n="visa_step3_text">Your files are sent to the local server with the order and are not exposed as public website files.</p></div><button class="wizard-back" type="button" data-prev-step="2" data-i18n="visa_back">Back</button></div>
+                        <div class="wizard-panel-heading"><div><h3 data-i18n="visa_step3_title">Applicant details and documents</h3><p class="wizard-muted" data-i18n="visa_step3_text">After WhatsApp opens, attach the required files to your request.</p></div><button class="wizard-back" type="button" data-prev-step="2" data-i18n="visa_back">Back</button></div>
                         <form id="visa-order-form" class="form-grid wizard-form-grid" enctype="multipart/form-data">
                             <label class="input-box"><span data-i18n="visa_name_label">Full name</span><input id="visa-name" name="name" required maxlength="100" autocomplete="name"></label>
                             <label class="input-box"><span data-i18n="visa_phone_label">Phone / WhatsApp</span><input id="visa-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
-                            <label class="input-box"><span data-i18n="visa_passport_label">Passport image</span><input name="passport" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+                            <label class="input-box"><span data-i18n="visa_passport_label">Passport image</span><input id="visa-passport-image" name="passport" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+                            <label class="input-box" id="visa-personal-photo-box" hidden><span data-i18n="visa_personal_photo_label">Personal Photo</span><input id="visa-personal-photo" name="personalPhoto" type="file" accept="image/jpeg,image/png"></label>
+                            <label class="input-box" id="visa-yellow-fever-box" hidden><span data-i18n="visa_yellow_fever_label">Yellow Fever Card</span><input id="visa-yellow-fever" name="yellowFever" type="file" accept="image/jpeg,image/png,application/pdf"></label>
                             <label class="input-box" id="visa-residency-box" hidden><span data-i18n="visa_residency_label">Egyptian Residency Image</span><input id="visa-residency-image" name="egyptResidency" type="file" accept="image/jpeg,image/png,application/pdf"></label>
                             <label class="input-box full"><span data-i18n="visa_notes_label">Additional notes</span><textarea name="notes" rows="3" maxlength="500"></textarea></label>
                             <div class="full wizard-form-actions"><button class="wizard-back" type="button" data-prev-step="2" data-i18n="visa_back">Back</button><button class="button button-primary" type="submit" data-i18n="visa_submit">Send visa application</button></div>
@@ -106,6 +110,6 @@
         </div>
     </footer>
 
-    <script src="../js/main.js?v=20261214-turkey-visa-2"></script>
+    <script src="../js/main.js?v=20261214-african-visa"></script>
 </body>
 </html>

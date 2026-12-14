@@ -1,4 +1,33 @@
 const REDSTAR_WHATSAPP = "201555988432";
+const AFRICAN_E_VISA_DESTINATIONS = new Set(["kenya", "uganda", "rwanda", "tanzania", "ethiopia", "south_sudan", "zambia", "cameroon"]);
+const AFRICAN_YELLOW_FEVER_DESTINATIONS = new Set(["uganda", "south_sudan"]);
+const AFRICAN_TOURIST_SERVICE = { value: "tourist_entry", ar: "تأشيرة سياحية / دخول إلكترونية", en: "Tourist / Entry E-Visa" };
+const AFRICAN_E_VISA_DOCUMENTS = {
+    standard: {
+        ar: ["صورة واضحة من جواز السفر (ساري المفعول).", "صورة شخصية حديثة بخلفية بيضاء."],
+        en: ["Clear copy of a valid passport.", "Recent personal photo with a white background."]
+    },
+    yellowFever: {
+        ar: ["صورة واضحة من جواز السفر (ساري المفعول).", "صورة شخصية حديثة بخلفية بيضاء.", "صورة من كرت التطعيم ضد الحمى الصفراء (Yellow Fever Certificate)."],
+        en: ["Clear copy of a valid passport.", "Recent personal photo with a white background.", "Copy of the Yellow Fever Vaccination Certificate."]
+    }
+};
+const AFRICAN_E_VISA_SECTIONS = {
+    standard: [
+        {
+            title: { ar: "مسار التأشيرة", en: "Visa route" },
+            items: { ar: ["تأشيرة إلكترونية سريعة متاحة لجميع الجنسيات (إنجاز سريع بدون تعقيد)."], en: ["Fast electronic visa available for all nationalities (quick and hassle-free processing)."] }
+        },
+        { title: { ar: "المستندات المطلوبة", en: "Required documents" }, items: AFRICAN_E_VISA_DOCUMENTS.standard }
+    ],
+    yellowFever: [
+        {
+            title: { ar: "مسار التأشيرة", en: "Visa route" },
+            items: { ar: ["تأشيرة إلكترونية متاحة لجميع الجنسيات (تتطلب شهادة التطعيم ضد الحمى الصفراء)."], en: ["Electronic visa available for all nationalities (requires Yellow Fever vaccination certificate)."] }
+        },
+        { title: { ar: "المستندات المطلوبة", en: "Required documents" }, items: AFRICAN_E_VISA_DOCUMENTS.yellowFever }
+    ]
+};
 const VISA_SERVICES = {
     saudi: [{ value: "family_visit_cairo", ar: "👨‍👩‍👧 زيارة عائلية - القاهرة", en: "👨‍👩‍👧 Family Visit - Cairo" }, { value: "family_visit_khartoum", ar: "👨‍👩‍👧 زيارة عائلية - الخرطوم", en: "👨‍👩‍👧 Family Visit - Khartoum" }, { value: "tourist_gcc", ar: "🏖️ تأشيرة سياحية - مقيمو الخليج", en: "🏖️ Tourist Visa - GCC Residents" }, { value: "residence", ar: "🏠 إقامة", en: "🏠 Residence" }, { value: "umrah", ar: "🕋 عمرة", en: "🕋 Umrah" }],
     egypt: [{ value: "security_approval", ar: "🛡️ موافقة أمنية", en: "🛡️ Security Approval" }, { value: "visa", ar: "🛂 تأشيرة", en: "🛂 Visa" }],
@@ -7,13 +36,14 @@ const VISA_SERVICES = {
     qatar: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية", en: "🛂 Electronic Visa" }],
     uae: [{ value: "tourist", ar: "🏖️ تأشيرة سياحية", en: "🏖️ Tourist Visa" }],
     oman: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية", en: "🛂 Electronic Visa" }],
-    ethiopia: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية", en: "🛂 Electronic Visa" }],
-    rwanda: [{ value: "visa", ar: "✅ إعفاء من التأشيرة", en: "✅ Visa Waiver" }],
-    uganda: [{ value: "visa", ar: "🏖️ التأشيرة السياحية العادية", en: "🏖️ Ordinary / Tourist Visa" }],
-    south_sudan: [{ value: "visa", ar: "🛂 تأشيرة", en: "🛂 Visa" }],
-    cameroon: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية", en: "🛂 Electronic Visa" }],
-    kenya: [{ value: "visa", ar: "✅ معفى من تصريح السفر الإلكتروني", en: "✅ eTA Exempt" }],
-    tanzania: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية / عند الوصول", en: "🛂 Electronic Visa (eVisa) / Visa on Arrival" }],
+    ethiopia: [AFRICAN_TOURIST_SERVICE],
+    rwanda: [AFRICAN_TOURIST_SERVICE],
+    uganda: [AFRICAN_TOURIST_SERVICE],
+    south_sudan: [AFRICAN_TOURIST_SERVICE],
+    cameroon: [AFRICAN_TOURIST_SERVICE],
+    kenya: [AFRICAN_TOURIST_SERVICE],
+    tanzania: [AFRICAN_TOURIST_SERVICE],
+    zambia: [AFRICAN_TOURIST_SERVICE],
     turkey: [
         { value: "tourist", ar: "تأشيرة سياحية", en: "Tourist Visa" },
         { value: "medical", ar: "تأشيرة علاجية", en: "Medical Visa" },
@@ -38,6 +68,21 @@ const VISA_DESTINATIONS = {
     tanzania: { ar: "تنزانيا / زنجبار", en: "Tanzania / Zanzibar", type: { ar: "تأشيرة إلكترونية / تأشيرة عند الوصول", en: "Electronic Visa (eVisa) / Visa on Arrival" }, security: { ar: "للمواطنين السودانيين", en: "For Sudanese citizens" }, cost: { ar: "50 دولار أمريكي", en: "USD 50" }, time: { ar: "حتى 10 أيام", en: "Up to 10 days" }, requirements: { ar: ["تأشيرة سياحية للمواطنين السودانيين", "صلاحية التأشيرة: حتى 90 يومًا"], en: ["Tourist visa for Sudanese citizens", "Validity: up to 90 days"] } },
     turkey: { ar: "تركيا", en: "Turkey", type: { ar: "تأشيرة حسب الغرض من السفر", en: "Visa by travel purpose" }, security: { ar: "التقديم الحضوري عبر مركز Voya Visa المعتمد", en: "In-person submission via the authorized Voya Visa center" }, cost: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, requirements: { ar: ["جواز سفر ساري لمدة 6 أشهر وصفحتان فارغتان", "إقامة مصرية سارية (أصل وصورة)", "مستندات داعمة حسب نوع التأشيرة"], en: ["Passport valid for 6 months with two blank pages", "Valid Egyptian residency (original and copy)", "Supporting documents based on visa type"] } }
 };
+
+const AFRICAN_E_VISA_CATALOG = {
+    kenya: { ar: "كينيا", en: "Kenya", price: 65, group: "standard" },
+    uganda: { ar: "أوغندا", en: "Uganda", price: 70, group: "yellowFever" },
+    rwanda: { ar: "رواندا", en: "Rwanda", price: 75, group: "standard" },
+    tanzania: { ar: "تنزانيا", en: "Tanzania", price: 75, group: "standard" },
+    ethiopia: { ar: "إثيوبيا", en: "Ethiopia", price: 80, group: "standard" },
+    south_sudan: { ar: "جنوب السودان", en: "South Sudan", price: 85, group: "yellowFever" },
+    zambia: { ar: "زامبيا", en: "Zambia", price: 95, group: "standard" },
+    cameroon: { ar: "الكاميرون", en: "Cameroon", price: 505, group: "standard" }
+};
+
+function africanVisaPrice(price) {
+    return { ar: `${price} دولارًا أمريكيًا ($${price})`, en: `$${price}` };
+}
 
 const TURKEY_VISA_SECTIONS = [
     {
@@ -107,6 +152,32 @@ const VISA_GUIDES = {
         visa: { type: { ar: "تأشيرة سياحية إلكترونية", en: "Tourist eVisa" }, price: { ar: "87 دولار لمدة 30 يومًا", en: "USD 87 for 30 days" }, time: { ar: "عادةً 3 أيام", en: "Usually 3 days" }, sections: [{ title: { ar: "تفاصيل التأشيرة", en: "Visa details" }, items: { ar: ["الجنسية المستهدفة: سوداني.", "التأشيرة إلكترونية.", "الدخول: مرة واحدة.", "مدة الإقامة: 30 يومًا فقط."], en: ["Target nationality: Sudanese.", "The visa is electronic.", "Entries: single entry.", "Length of stay: 30 days only."] } }, { title: { ar: "المتطلبات", en: "Requirements" }, items: { ar: ["صورة شخصية حديثة بحجم صورة الجواز.", "جواز سفر ساري لمدة لا تقل عن 6 أشهر من تاريخ الدخول المقصود إلى إثيوبيا."], en: ["Recent personal photo in passport-photo size.", "Passport valid for at least 6 months from the intended date of entry into Ethiopia."] } }, { title: { ar: "مدة التنفيذ", en: "Processing time" }, items: { ar: ["تُعالج الطلبات عادةً خلال 3 أيام في الظروف العادية.", "يُنصح بتقديم الطلب قبل الوصول بثلاثة أيام على الأقل."], en: ["Applications are usually processed within 3 days under normal conditions.", "Applicants are advised to apply at least three days before arrival."] } }] }
     }
 };
+
+Object.entries(AFRICAN_E_VISA_CATALOG).forEach(([country, data]) => {
+    const sections = AFRICAN_E_VISA_SECTIONS[data.group];
+    const price = africanVisaPrice(data.price);
+    const processingTime = data.group === "standard"
+        ? { ar: "إنجاز إلكتروني سريع", en: "Fast electronic processing" }
+        : { ar: "تحدد بعد مراجعة الطلب", en: "Confirmed after application review" };
+
+    VISA_DESTINATIONS[country] = {
+        ar: data.ar,
+        en: data.en,
+        type: { ar: AFRICAN_TOURIST_SERVICE.ar, en: AFRICAN_TOURIST_SERVICE.en },
+        security: sections[0].items,
+        cost: price,
+        time: processingTime,
+        requirements: AFRICAN_E_VISA_DOCUMENTS[data.group]
+    };
+    VISA_GUIDES[country] = {
+        tourist_entry: {
+            type: { ar: AFRICAN_TOURIST_SERVICE.ar, en: AFRICAN_TOURIST_SERVICE.en },
+            price,
+            time: processingTime,
+            sections
+        }
+    };
+});
 
 VISA_GUIDES.turkey = TURKEY_VISA_GUIDES;
 
@@ -433,13 +504,17 @@ const translations = {
         visa_back: "رجوع",
         visa_continue_form: "متابعة إلى الطلب",
         visa_step3_title: "بيانات المسافر والمستندات",
-        visa_step3_text: "بعد فتح واتساب، أرفق صورة الجواز والإقامة المصرية مع طلبك.",
+        visa_step3_text: "بعد فتح واتساب، أرفق الملفات المطلوبة مع طلبك.",
         visa_name_label: "الاسم بالكامل",
         visa_phone_label: "الهاتف / واتساب",
         visa_city_label: "المدينة",
         visa_address_label: "العنوان",
         visa_passport_label: "صورة الجواز",
         visa_residency_label: "صورة الإقامة المصرية",
+        visa_personal_photo_label: "صورة شخصية",
+        visa_yellow_fever_label: "صورة كرت الحمى الصفراء",
+        visa_other_nationality_label: "اكتب جنسيتك",
+        visa_other_nationality_placeholder: "الجنسية",
         visa_photo_label: "الصورة الشخصية",
         visa_notes_label: "ملاحظات إضافية",
         visa_submit: "إرسال طلب التأشيرة",
@@ -817,13 +892,17 @@ const translations = {
         visa_back: "Back",
         visa_continue_form: "Continue to application",
         visa_step3_title: "Applicant details and documents",
-        visa_step3_text: "After WhatsApp opens, attach your passport and Egyptian residency images to the request.",
+        visa_step3_text: "After WhatsApp opens, attach the required files to your request.",
         visa_name_label: "Full name",
         visa_phone_label: "Phone / WhatsApp",
         visa_city_label: "City",
         visa_address_label: "Address",
         visa_passport_label: "Passport image",
         visa_residency_label: "Egyptian Residency Image",
+        visa_personal_photo_label: "Personal Photo",
+        visa_yellow_fever_label: "Yellow Fever Card",
+        visa_other_nationality_label: "Enter your nationality",
+        visa_other_nationality_placeholder: "Nationality",
         visa_photo_label: "Personal photo",
         visa_notes_label: "Additional notes",
         visa_submit: "Send visa application",
@@ -1082,6 +1161,13 @@ function setupVisaWizard() {
     const birthYearInput = document.getElementById("visa-birth-year");
     const residencyBox = document.getElementById("visa-residency-box");
     const residencyInput = document.getElementById("visa-residency-image");
+    const personalPhotoBox = document.getElementById("visa-personal-photo-box");
+    const personalPhotoInput = document.getElementById("visa-personal-photo");
+    const yellowFeverBox = document.getElementById("visa-yellow-fever-box");
+    const yellowFeverInput = document.getElementById("visa-yellow-fever");
+    const otherNationalityBox = document.getElementById("visa-other-nationality-box");
+    const otherNationalityInput = document.getElementById("visa-other-nationality");
+    const pricePreview = document.getElementById("visa-price-preview");
     const requirements = document.getElementById("visa-requirements");
     const form = document.getElementById("visa-order-form");
     const status = document.getElementById("visa-order-status");
@@ -1103,13 +1189,20 @@ function setupVisaWizard() {
     function fillNationalities() {
         const selectedValue = nationalitySelect.value;
         nationalitySelect.innerHTML = `<option value="">${language() === "ar" ? "اختر جنسيتك" : "Choose your nationality"}</option>`;
-        nationalities[language()].forEach(([value, label]) => {
+        const options = [...nationalities[language()]];
+        if (AFRICAN_E_VISA_DESTINATIONS.has(destinationSelect.value)) {
+            options.push(
+                ["egyptian", language() === "ar" ? "مصري / مصرية" : "Egyptian"],
+                ["other", language() === "ar" ? "جنسية أخرى" : "Other nationality"]
+            );
+        }
+        options.forEach(([value, label]) => {
             const option = document.createElement("option");
             option.value = value;
             option.textContent = label;
             nationalitySelect.appendChild(option);
         });
-        if (nationalities[language()].some(([value]) => value === selectedValue)) nationalitySelect.value = selectedValue;
+        if (options.some(([value]) => value === selectedValue)) nationalitySelect.value = selectedValue;
     }
 
     function fillServices() {
@@ -1138,10 +1231,34 @@ function setupVisaWizard() {
     }
 
     function updateResidencyUpload() {
-        const requiresResidency = Boolean(nationalitySelect.value && nationalitySelect.value !== "egyptian");
+        const requiresResidency = destinationSelect.value === "turkey"
+            && Boolean(nationalitySelect.value && nationalitySelect.value !== "egyptian");
         residencyBox.hidden = !requiresResidency;
         residencyInput.required = requiresResidency;
         if (!requiresResidency) residencyInput.value = "";
+    }
+
+    function updateAfricanUploads() {
+        const isAfricanEvisa = AFRICAN_E_VISA_DESTINATIONS.has(destinationSelect.value);
+        const requiresYellowFever = AFRICAN_YELLOW_FEVER_DESTINATIONS.has(destinationSelect.value);
+        personalPhotoBox.hidden = !isAfricanEvisa;
+        personalPhotoInput.required = isAfricanEvisa;
+        yellowFeverBox.hidden = !requiresYellowFever;
+        yellowFeverInput.required = requiresYellowFever;
+        otherNationalityBox.hidden = !(isAfricanEvisa && nationalitySelect.value === "other");
+        otherNationalityInput.required = isAfricanEvisa && nationalitySelect.value === "other";
+        if (!isAfricanEvisa) personalPhotoInput.value = "";
+        if (!requiresYellowFever) yellowFeverInput.value = "";
+        if (!(isAfricanEvisa && nationalitySelect.value === "other")) otherNationalityInput.value = "";
+    }
+
+    function updatePricePreview() {
+        const visa = VISA_DESTINATIONS[destinationSelect.value];
+        const showPrice = AFRICAN_E_VISA_DESTINATIONS.has(destinationSelect.value) && visa;
+        pricePreview.hidden = !showPrice;
+        pricePreview.textContent = showPrice
+            ? `${language() === "ar" ? "السعر الثابت:" : "Fixed price:"} ${visa.cost[language()]}`
+            : "";
     }
 
     function getKhartoumPrice(birthYear, currentLanguage) {
@@ -1177,7 +1294,7 @@ function setupVisaWizard() {
         const displayedPrice = selectedService?.value === "family_visit_khartoum"
             ? getKhartoumPrice(birthYearInput.value, currentLanguage)
             : guide?.price?.[currentLanguage] || visa.cost[currentLanguage];
-        const securityLabel = destinationSelect.value === "turkey"
+        const securityLabel = destinationSelect.value === "turkey" || AFRICAN_E_VISA_DESTINATIONS.has(destinationSelect.value)
             ? (currentLanguage === "ar" ? "مسار التقديم" : "Application route")
             : (currentLanguage === "ar" ? "الموافقة الأمنية" : "Security clearance");
         const details = guideSections.map((section) => `<div class="requirement-card requirement-list"><strong>${section.title[currentLanguage]}</strong><ul>${section.items[currentLanguage].map((item) => `<li>${item}</li>`).join("")}</ul></div>`).join("");
@@ -1188,8 +1305,22 @@ function setupVisaWizard() {
     fillNationalities();
     fillServices();
     updateResidencyUpload();
-    destinationSelect.addEventListener("change", () => { fillServices(); renderRequirements(); });
-    nationalitySelect.addEventListener("change", () => { fillServices(); updateResidencyUpload(); renderRequirements(); });
+    updateAfricanUploads();
+    updatePricePreview();
+    destinationSelect.addEventListener("change", () => {
+        fillNationalities();
+        fillServices();
+        updateResidencyUpload();
+        updateAfricanUploads();
+        updatePricePreview();
+        renderRequirements();
+    });
+    nationalitySelect.addEventListener("change", () => {
+        fillServices();
+        updateResidencyUpload();
+        updateAfricanUploads();
+        renderRequirements();
+    });
     serviceSelect.addEventListener("change", () => { fillServices(); renderRequirements(); });
     birthYearInput.addEventListener("input", renderRequirements);
     document.addEventListener("redstar:language-changed", () => {
@@ -1197,10 +1328,13 @@ function setupVisaWizard() {
         fillNationalities();
         fillServices();
         updateResidencyUpload();
+        updateAfricanUploads();
+        updatePricePreview();
         renderRequirements();
     });
     wizard.querySelectorAll("[data-next-step]").forEach((button) => button.addEventListener("click", () => {
-        if (Number(button.dataset.nextStep) === 2 && (!destinationSelect.value || !nationalitySelect.value || !serviceSelect.value || (birthYearInput.required && !birthYearInput.value))) {
+        const missingOtherNationality = nationalitySelect.value === "other" && !otherNationalityInput.value.trim();
+        if (Number(button.dataset.nextStep) === 2 && (!destinationSelect.value || !nationalitySelect.value || !serviceSelect.value || missingOtherNationality || (birthYearInput.required && !birthYearInput.value))) {
             status.textContent = language() === "ar" ? "اختر الوجهة والجنسية والخدمة أولاً." : "Choose a destination, nationality, and service first.";
             return;
         }
@@ -1218,17 +1352,31 @@ function setupVisaWizard() {
         const phone = document.getElementById("visa-phone")?.value?.trim() || "";
         const email = document.getElementById("visa-email")?.value?.trim() || "";
         const notes = document.getElementById("visa-notes")?.value?.trim() || "";
+        const selectedNationality = nationalitySelect.value === "other"
+            ? otherNationalityInput.value.trim()
+            : nationalitySelect.options[nationalitySelect.selectedIndex]?.text || "-";
+        const attachmentFields = [
+            { input: form.querySelector('input[name="passport"]'), ar: "جواز السفر", en: "Passport" },
+            { input: personalPhotoInput, ar: "الصورة الشخصية", en: "Personal photo" },
+            { input: yellowFeverInput, ar: "شهادة الحمى الصفراء", en: "Yellow Fever certificate" },
+            { input: residencyInput, ar: "الإقامة المصرية", en: "Egyptian residency" }
+        ].filter(({ input }) => input.required);
+        const missingUpload = attachmentFields.find(({ input }) => !input.files?.length);
+        if (missingUpload) {
+            status.textContent = currentLanguage === "ar" ? "أرفق جميع المستندات المطلوبة أولاً." : "Attach all required documents first.";
+            return;
+        }
+        const attachmentList = attachmentFields.map(({ input, ar, en }) => {
+            const label = currentLanguage === "ar" ? ar : en;
+            return `${label} (${input.files[0].name})`;
+        }).join(currentLanguage === "ar" ? "، " : ", ");
         const attachmentNote = currentLanguage === "ar"
-            ? residencyInput.required
-                ? "\n• *المرفقات المطلوب إرسالها في واتساب:* صورة الجواز والإقامة المصرية."
-                : "\n• *المرفق المطلوب إرساله في واتساب:* صورة الجواز."
-            : residencyInput.required
-                ? "\n• *Documents to attach in WhatsApp:* passport and Egyptian residency images."
-                : "\n• *Document to attach in WhatsApp:* passport image.";
+            ? `\n• *أرفق هذه الملفات في واتساب:* ${attachmentList}`
+            : `\n• *Attach these files in WhatsApp:* ${attachmentList}`;
 
         const message = currentLanguage === "ar"
-            ? `*طلب تأشيرة جديد (RedStar Travel)* 📄\n\n• *الوجهة:* ${selectedVisa?.ar || destinationSelect.value}\n• *الخدمة:* ${selectedService?.ar || serviceSelect.value}\n• *الجنسية:* ${nationalitySelect.options[nationalitySelect.selectedIndex]?.text || "-"}\n${phone ? `• *الهاتف:* ${phone}\n` : ""}${email ? `• *البريد:* ${email}\n` : ""}${birthYearInput.value ? `• *سنة الميلاد:* ${birthYearInput.value}\n` : ""}${notes ? `• *ملاحظات:* ${notes}\n` : ""}\n_أرجو تزويدي بالمتطلبات والأسعار ومدة التنفيذ._`
-            : `*New Visa Request (RedStar Travel)* 📄\n\n• *Destination:* ${selectedVisa?.en || destinationSelect.value}\n• *Service:* ${selectedService?.en || serviceSelect.value}\n• *Nationality:* ${nationalitySelect.options[nationalitySelect.selectedIndex]?.text || "-"}\n${phone ? `• *Phone:* ${phone}\n` : ""}${email ? `• *Email:* ${email}\n` : ""}${birthYearInput.value ? `• *Birth year:* ${birthYearInput.value}\n` : ""}${notes ? `• *Notes:* ${notes}\n` : ""}\n_Please send me the requirements, prices, and processing time._`;
+            ? `*طلب تأشيرة جديد (RedStar Travel)* 📄\n\n• *الوجهة:* ${selectedVisa?.ar || destinationSelect.value}\n• *الخدمة:* ${selectedService?.ar || serviceSelect.value}\n• *الجنسية:* ${selectedNationality}\n${phone ? `• *الهاتف:* ${phone}\n` : ""}${email ? `• *البريد:* ${email}\n` : ""}${birthYearInput.value ? `• *سنة الميلاد:* ${birthYearInput.value}\n` : ""}${notes ? `• *ملاحظات:* ${notes}\n` : ""}\n_أرجو تزويدي بالمتطلبات والأسعار ومدة التنفيذ._`
+            : `*New Visa Request (RedStar Travel)* 📄\n\n• *Destination:* ${selectedVisa?.en || destinationSelect.value}\n• *Service:* ${selectedService?.en || serviceSelect.value}\n• *Nationality:* ${selectedNationality}\n${phone ? `• *Phone:* ${phone}\n` : ""}${email ? `• *Email:* ${email}\n` : ""}${birthYearInput.value ? `• *Birth year:* ${birthYearInput.value}\n` : ""}${notes ? `• *Notes:* ${notes}\n` : ""}\n_Please send me the requirements, prices, and processing time._`;
 
         status.textContent = currentLanguage === "ar"
             ? "تم تجهيز الطلب. ستفتح محادثة واتساب الآن..."
