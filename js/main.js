@@ -13,7 +13,13 @@ const VISA_SERVICES = {
     south_sudan: [{ value: "visa", ar: "🛂 تأشيرة", en: "🛂 Visa" }],
     cameroon: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية", en: "🛂 Electronic Visa" }],
     kenya: [{ value: "visa", ar: "✅ معفى من تصريح السفر الإلكتروني", en: "✅ eTA Exempt" }],
-    tanzania: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية / عند الوصول", en: "🛂 Electronic Visa (eVisa) / Visa on Arrival" }]
+    tanzania: [{ value: "visa", ar: "🛂 تأشيرة إلكترونية / عند الوصول", en: "🛂 Electronic Visa (eVisa) / Visa on Arrival" }],
+    turkey: [
+        { value: "tourist", ar: "تأشيرة سياحية", en: "Tourist Visa" },
+        { value: "medical", ar: "تأشيرة علاجية", en: "Medical Visa" },
+        { value: "student", ar: "تأشيرة دراسية", en: "Student Visa" },
+        { value: "business_work", ar: "تأشيرة عمل", en: "Business / Work Visa" }
+    ]
 };
 const VISA_DESTINATIONS = {
     saudi: { ar: "السعودية", en: "Saudi Arabia", type: { ar: "إلكترونية / حسب الفئة", en: "Electronic / category-dependent" }, security: { ar: "لا تتطلب موافقة أمنية منفصلة", en: "No separate security clearance" }, cost: { ar: "يبدأ من 600 درهم إماراتي", en: "From AED 600" }, time: { ar: "5-10 أيام عمل", en: "5-10 business days" }, requirements: { ar: ["جواز سفر ساري لمدة 6 أشهر", "صورة شخصية بخلفية بيضاء", "إثبات السكن أو الدعوة حسب نوع التأشيرة"], en: ["Passport valid for 6 months", "Personal photo with white background", "Accommodation or invitation proof, depending on visa type"] } },
@@ -29,7 +35,39 @@ const VISA_DESTINATIONS = {
     south_sudan: { ar: "جنوب السودان", en: "South Sudan", type: { ar: "ملصق على الجواز", en: "Passport sticker" }, security: { ar: "تؤكد بعد مراجعة الملف", en: "Confirmed after file review" }, cost: { ar: "يبدأ من 105 دولار", en: "From USD 105" }, time: { ar: "7-15 يوم عمل", en: "7-15 business days" }, requirements: { ar: ["جواز سفر ساري", "صورة شخصية", "خطاب دعوة أو عنوان الإقامة"], en: ["Valid passport", "Personal photo", "Invitation letter or accommodation address"] } },
     cameroon: { ar: "الكاميرون", en: "Cameroon", type: { ar: "إلكترونية", en: "Electronic" }, security: { ar: "تؤكد بعد مراجعة الملف", en: "Confirmed after file review" }, cost: { ar: "225 دولار أمريكي", en: "USD 225" }, time: { ar: "الإجراء العادي: حتى 72 ساعة | الإجراء السريع: 24 ساعة", en: "Standard processing: up to 72 hours | Express processing: 24 hours" }, requirements: { ar: ["شهادة أو إثبات الإقامة", "شهادة التطعيم الدولية", "إثبات الغرض من الزيارة", "تذكرة طيران أو تذكرة مواصلات", "جواز السفر أو وثيقة السفر", "شهادة أو إثبات الإقامة", "إثبات المهنة", "إثبات القدرة المالية على تغطية تكاليف الإقامة والمعيشة"], en: ["Certificate of Accommodation", "International Certificate of Vaccination", "Proof of purpose of the visit", "Flight Ticket / Transport Ticket", "Passport / Travel Document", "Certificate of residence", "Proof of profession", "Proof of sufficient means of subsistence"] } },
     kenya: { ar: "كينيا", en: "Kenya", type: { ar: "معفى من تصريح السفر الإلكتروني", en: "eTA Exempt" }, security: { ar: "لا توجد رسوم حكومية لتصريح eTA", en: "No government eTA fee" }, cost: { ar: "مجاني", en: "Free" }, time: { ar: "حتى 60 يومًا", en: "Up to 60 days" }, requirements: { ar: ["الجنسية: سوداني", "حالة الدخول: معفى من eTA", "مدة الإقامة: حتى 60 يومًا"], en: ["Nationality: Sudanese", "Entry status: eTA Exempt", "Stay: up to 60 days"] } },
-    tanzania: { ar: "تنزانيا / زنجبار", en: "Tanzania / Zanzibar", type: { ar: "تأشيرة إلكترونية / تأشيرة عند الوصول", en: "Electronic Visa (eVisa) / Visa on Arrival" }, security: { ar: "للمواطنين السودانيين", en: "For Sudanese citizens" }, cost: { ar: "50 دولار أمريكي", en: "USD 50" }, time: { ar: "حتى 10 أيام", en: "Up to 10 days" }, requirements: { ar: ["تأشيرة سياحية للمواطنين السودانيين", "صلاحية التأشيرة: حتى 90 يومًا"], en: ["Tourist visa for Sudanese citizens", "Validity: up to 90 days"] } }
+    tanzania: { ar: "تنزانيا / زنجبار", en: "Tanzania / Zanzibar", type: { ar: "تأشيرة إلكترونية / تأشيرة عند الوصول", en: "Electronic Visa (eVisa) / Visa on Arrival" }, security: { ar: "للمواطنين السودانيين", en: "For Sudanese citizens" }, cost: { ar: "50 دولار أمريكي", en: "USD 50" }, time: { ar: "حتى 10 أيام", en: "Up to 10 days" }, requirements: { ar: ["تأشيرة سياحية للمواطنين السودانيين", "صلاحية التأشيرة: حتى 90 يومًا"], en: ["Tourist visa for Sudanese citizens", "Validity: up to 90 days"] } },
+    turkey: { ar: "تركيا", en: "Turkey", type: { ar: "تأشيرة حسب الغرض من السفر", en: "Visa by travel purpose" }, security: { ar: "التقديم الحضوري عبر مركز Voya Visa المعتمد", en: "In-person submission via the authorized Voya Visa center" }, cost: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, requirements: { ar: ["جواز سفر ساري لمدة 6 أشهر وصفحتان فارغتان", "إقامة مصرية سارية (أصل وصورة)", "مستندات داعمة حسب نوع التأشيرة"], en: ["Passport valid for 6 months with two blank pages", "Valid Egyptian residency (original and copy)", "Supporting documents based on visa type"] } }
+};
+
+const TURKEY_VISA_SECTIONS = [
+    {
+        title: { ar: "مسار التأشيرة", en: "Visa route" },
+        items: {
+            ar: ["تقديم حضوري عبر المركز المعتمد (Voya Visa) في مصر (القاهرة أو الإسكندرية). يتطلب حضور المتقدم شخصياً لأخذ البصمة البيومترية. دور الوكالة يشمل تجهيز الملف بالكامل، حجز الموعد، تعبئة الاستمارة، وتوفير الحجوزات المبدئية."],
+            en: ["In-person submission via the authorized center (Voya Visa) in Egypt (Cairo or Alexandria). Personal attendance is mandatory for biometric fingerprints. Our agency prepares the full file, books the appointment, fills out the application, and provides initial bookings."]
+        }
+    },
+    {
+        title: { ar: "المستندات المطلوبة", en: "Required documents" },
+        items: {
+            ar: ["جواز سفر ساري لمدة لا تقل عن 6 أشهر من تاريخ السفر مع صفحتين فارغتين.", "إقامة مصرية سارية المفعول (أصل وصورة).", "صورتان شخصيتان حديثتان مقاس (5×6 سم) بخلفية بيضاء.", "كشف حساب بنكي لآخر 3 إلى 6 أشهر مختوم (أو إثبات ملاءة مالية/كفيل).", "حجز طيران مبدئي ذهاب وعودة وحجز فندقي (تجهزه الوكالة).", "تأمين سفر طبي يغطي فترة الإقامة (تجهزه الوكالة).", "مستندات إضافية حسب الغرض: خطاب عمل/سجل تجاري، قيد دراسي، أو تقرير طبي."],
+            en: ["Passport valid for at least 6 months from travel date with 2 blank pages.", "Valid Egyptian residency permit (original and copy).", "Two recent personal photos (5x6 cm) with a white background.", "Stamped bank statement for the last 3–6 months (or proof of financial solvency/sponsor).", "Round-trip flight reservation and hotel booking (provided by the agency).", "Travel medical insurance covering the stay duration (provided by the agency).", "Supporting documents based on visa type: HR letter/commercial register, enrollment letter, or medical report."]
+        }
+    },
+    {
+        title: { ar: "شروط وملاحظات هامة", en: "Important service notes" },
+        items: {
+            ar: ["الحضور الشخصي إلزامي للبصمة (لا يُقبل التقديم بالوكالة).", "مدة المعالجة المتوقعة: يُنصح بالتقديم قبل السفر بـ30 يوماً على الأقل.", "استثناء التأشيرة الإلكترونية: في حال امتلاك تأشيرة أو إقامة سارية لدول (الشنغن، أمريكا، بريطانيا، أو أيرلندا)، يمكن استخراج تأشيرة إلكترونية فورية دون بصمة.", "رسوم السفارة والمركز غير مستردة في حال الرفض."],
+            en: ["Personal attendance is mandatory for biometrics (agency submission on behalf of the applicant is not allowed).", "Expected processing time: Apply at least 30 days before the travel date.", "E-Visa exception: Applicants holding a valid visa or residence permit from Schengen, USA, UK, or Ireland are eligible for an instant E-Visa without biometrics.", "Embassy and center fees are non-refundable in case of rejection."]
+        }
+    }
+];
+
+const TURKEY_VISA_GUIDES = {
+    tourist: { type: { ar: "تأشيرة سياحية", en: "Tourist Visa" }, price: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, sections: TURKEY_VISA_SECTIONS },
+    medical: { type: { ar: "تأشيرة علاجية", en: "Medical Visa" }, price: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, sections: TURKEY_VISA_SECTIONS },
+    student: { type: { ar: "تأشيرة دراسية", en: "Student Visa" }, price: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, sections: TURKEY_VISA_SECTIONS },
+    business_work: { type: { ar: "تأشيرة عمل", en: "Business / Work Visa" }, price: { ar: "تحدد بعد مراجعة الملف", en: "Confirmed after file review" }, time: { ar: "يُنصح بالتقديم قبل السفر بـ30 يومًا على الأقل", en: "Apply at least 30 days before travel" }, sections: TURKEY_VISA_SECTIONS }
 };
 
 const VISA_GUIDES = {
@@ -69,6 +107,8 @@ const VISA_GUIDES = {
         visa: { type: { ar: "تأشيرة سياحية إلكترونية", en: "Tourist eVisa" }, price: { ar: "87 دولار لمدة 30 يومًا", en: "USD 87 for 30 days" }, time: { ar: "عادةً 3 أيام", en: "Usually 3 days" }, sections: [{ title: { ar: "تفاصيل التأشيرة", en: "Visa details" }, items: { ar: ["الجنسية المستهدفة: سوداني.", "التأشيرة إلكترونية.", "الدخول: مرة واحدة.", "مدة الإقامة: 30 يومًا فقط."], en: ["Target nationality: Sudanese.", "The visa is electronic.", "Entries: single entry.", "Length of stay: 30 days only."] } }, { title: { ar: "المتطلبات", en: "Requirements" }, items: { ar: ["صورة شخصية حديثة بحجم صورة الجواز.", "جواز سفر ساري لمدة لا تقل عن 6 أشهر من تاريخ الدخول المقصود إلى إثيوبيا."], en: ["Recent personal photo in passport-photo size.", "Passport valid for at least 6 months from the intended date of entry into Ethiopia."] } }, { title: { ar: "مدة التنفيذ", en: "Processing time" }, items: { ar: ["تُعالج الطلبات عادةً خلال 3 أيام في الظروف العادية.", "يُنصح بتقديم الطلب قبل الوصول بثلاثة أيام على الأقل."], en: ["Applications are usually processed within 3 days under normal conditions.", "Applicants are advised to apply at least three days before arrival."] } }] }
     }
 };
+
+VISA_GUIDES.turkey = TURKEY_VISA_GUIDES;
 
 (function () {
     if (window.fbq) return;
@@ -180,8 +220,8 @@ const translations = {
         destination_saudi_text: "رحلات ميسرة للزيارات والعمرة، وحجوزات طيران لكافة مدن المملكة.",
         destination_egypt_title: "جمهورية مصر العربية",
         destination_egypt_text: "تسهيلات دخول وموافقات أمنية سريعة وحجوزات طيران يومية.",
-        destination_turkey_title: "تأشيرات تركيا قريبًا",
-        destination_turkey_text: "خدمة التأشيرات التركية ستتوفر قريبًا.",
+        destination_turkey_title: "خدمات تأشيرة تركيا",
+        destination_turkey_text: "مساعدة في تجهيز طلبات التأشيرة للسودانيين المتقدمين من مصر.",
         destination_qatar_title: "تأشيرة قطر لمقيمي الخليج",
         destination_qatar_text: "إرشاد ومساعدة في متطلبات تأشيرة قطر لمقيمي الخليج.",
         destination_china_title: "تأشيرة الصين لمقيمي الخليج",
@@ -393,12 +433,13 @@ const translations = {
         visa_back: "رجوع",
         visa_continue_form: "متابعة إلى الطلب",
         visa_step3_title: "بيانات المسافر والمستندات",
-        visa_step3_text: "تُرسل ملفاتك إلى الخادم المحلي مع الطلب، ولا تظهر كملفات عامة على الموقع.",
+        visa_step3_text: "بعد فتح واتساب، أرفق صورة الجواز والإقامة المصرية مع طلبك.",
         visa_name_label: "الاسم بالكامل",
         visa_phone_label: "الهاتف / واتساب",
         visa_city_label: "المدينة",
         visa_address_label: "العنوان",
         visa_passport_label: "صورة الجواز",
+        visa_residency_label: "صورة الإقامة المصرية",
         visa_photo_label: "الصورة الشخصية",
         visa_notes_label: "ملاحظات إضافية",
         visa_submit: "إرسال طلب التأشيرة",
@@ -563,8 +604,8 @@ const translations = {
         destination_saudi_text: "Convenient journeys for visits and Umrah, with flights to cities across the Kingdom.",
         destination_egypt_title: "Egypt",
         destination_egypt_text: "Entry support, fast security approvals, and daily flight bookings.",
-        destination_turkey_title: "Turkey Visas Coming Soon",
-        destination_turkey_text: "Turkey visa service will be available soon.",
+        destination_turkey_title: "Turkey Visa Services",
+        destination_turkey_text: "Visa support for Sudanese applicants applying from Egypt.",
         destination_qatar_title: "Qatar Visa for Gulf Residents",
         destination_qatar_text: "Guidance and support with Qatar visa requirements for Gulf residents.",
         destination_china_title: "China Visa for Gulf Residents",
@@ -776,12 +817,13 @@ const translations = {
         visa_back: "Back",
         visa_continue_form: "Continue to application",
         visa_step3_title: "Applicant details and documents",
-        visa_step3_text: "Your files are sent to the local server with the order and are not exposed as public website files.",
+        visa_step3_text: "After WhatsApp opens, attach your passport and Egyptian residency images to the request.",
         visa_name_label: "Full name",
         visa_phone_label: "Phone / WhatsApp",
         visa_city_label: "City",
         visa_address_label: "Address",
         visa_passport_label: "Passport image",
+        visa_residency_label: "Egyptian Residency Image",
         visa_photo_label: "Personal photo",
         visa_notes_label: "Additional notes",
         visa_submit: "Send visa application",
@@ -1038,20 +1080,28 @@ function setupVisaWizard() {
     const serviceSelect = document.getElementById("visa-service");
     const birthYearBox = document.getElementById("visa-birth-year-box");
     const birthYearInput = document.getElementById("visa-birth-year");
+    const residencyBox = document.getElementById("visa-residency-box");
+    const residencyInput = document.getElementById("visa-residency-image");
     const requirements = document.getElementById("visa-requirements");
     const form = document.getElementById("visa-order-form");
     const status = document.getElementById("visa-order-status");
     const language = () => (isArabicPage() ? "ar" : "en");
     const nationalities = { ar: [["sudanese", "سوداني"]], en: [["sudanese", "Sudanese"]] };
 
-    Object.entries(VISA_DESTINATIONS).forEach(([key, visa]) => {
-        const option = document.createElement("option");
-        option.value = key;
-        option.textContent = visa[language()];
-        destinationSelect.appendChild(option);
-    });
+    function fillDestinations() {
+        const selectedValue = destinationSelect.value;
+        destinationSelect.innerHTML = `<option value="">${translations[language()].visa_destination_placeholder}</option>`;
+        Object.entries(VISA_DESTINATIONS).forEach(([key, visa]) => {
+            const option = document.createElement("option");
+            option.value = key;
+            option.textContent = visa[language()];
+            destinationSelect.appendChild(option);
+        });
+        if (Object.hasOwn(VISA_DESTINATIONS, selectedValue)) destinationSelect.value = selectedValue;
+    }
 
     function fillNationalities() {
+        const selectedValue = nationalitySelect.value;
         nationalitySelect.innerHTML = `<option value="">${language() === "ar" ? "اختر جنسيتك" : "Choose your nationality"}</option>`;
         nationalities[language()].forEach(([value, label]) => {
             const option = document.createElement("option");
@@ -1059,13 +1109,20 @@ function setupVisaWizard() {
             option.textContent = label;
             nationalitySelect.appendChild(option);
         });
+        if (nationalities[language()].some(([value]) => value === selectedValue)) nationalitySelect.value = selectedValue;
     }
 
     function fillServices() {
         const currentLanguage = language();
-        const services = VISA_SERVICES[destinationSelect.value] || [];
+        const turkeyUnavailable = destinationSelect.value === "turkey" && nationalitySelect.value !== "sudanese";
+        const services = turkeyUnavailable ? [] : (VISA_SERVICES[destinationSelect.value] || []);
         const selectedValue = serviceSelect.value;
-        serviceSelect.innerHTML = `<option value="">${services.length ? (currentLanguage === "ar" ? "اختر الخدمة" : "Choose a service") : (currentLanguage === "ar" ? "اختر الوجهة أولاً" : "Choose a destination first")}</option>`;
+        const placeholder = services.length
+            ? (currentLanguage === "ar" ? "اختر الخدمة" : "Choose a service")
+            : turkeyUnavailable
+                ? (currentLanguage === "ar" ? "خدمة تركيا متاحة حاليًا للسودانيين المتقدمين من مصر" : "Turkey service is currently for Sudanese applicants in Egypt")
+                : (currentLanguage === "ar" ? "اختر الوجهة أولاً" : "Choose a destination first");
+        serviceSelect.innerHTML = `<option value="">${placeholder}</option>`;
         serviceSelect.disabled = !services.length;
         services.forEach((service) => {
             const option = document.createElement("option");
@@ -1078,6 +1135,13 @@ function setupVisaWizard() {
         birthYearBox.hidden = !requiresBirthYear;
         birthYearInput.required = requiresBirthYear;
         if (!requiresBirthYear) birthYearInput.value = "";
+    }
+
+    function updateResidencyUpload() {
+        const requiresResidency = Boolean(nationalitySelect.value && nationalitySelect.value !== "egyptian");
+        residencyBox.hidden = !requiresResidency;
+        residencyInput.required = requiresResidency;
+        if (!requiresResidency) residencyInput.value = "";
     }
 
     function getKhartoumPrice(birthYear, currentLanguage) {
@@ -1113,15 +1177,28 @@ function setupVisaWizard() {
         const displayedPrice = selectedService?.value === "family_visit_khartoum"
             ? getKhartoumPrice(birthYearInput.value, currentLanguage)
             : guide?.price?.[currentLanguage] || visa.cost[currentLanguage];
+        const securityLabel = destinationSelect.value === "turkey"
+            ? (currentLanguage === "ar" ? "مسار التقديم" : "Application route")
+            : (currentLanguage === "ar" ? "الموافقة الأمنية" : "Security clearance");
         const details = guideSections.map((section) => `<div class="requirement-card requirement-list"><strong>${section.title[currentLanguage]}</strong><ul>${section.items[currentLanguage].map((item) => `<li>${item}</li>`).join("")}</ul></div>`).join("");
-        requirements.innerHTML = `<div class="requirement-card"><strong>${currentLanguage === "ar" ? "الوجهة" : "Destination"}</strong><span>${visa[currentLanguage]}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "الخدمة" : "Service"}</strong><span>${selectedService ? selectedService[currentLanguage] : (currentLanguage === "ar" ? "غير محددة" : "Not selected")}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "نوع التأشيرة" : "Visa type"}</strong><span>${guide?.type?.[currentLanguage] || visaType[currentLanguage]}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "الموافقة الأمنية" : "Security clearance"}</strong><span>${visa.security[currentLanguage]}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "السعر" : "Price"}</strong><span>${displayedPrice}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "مدة التنفيذ" : "Processing time"}</strong><span>${guide?.time?.[currentLanguage] || visa.time[currentLanguage]}</span></div>${details}`;
+        requirements.innerHTML = `<div class="requirement-card"><strong>${currentLanguage === "ar" ? "الوجهة" : "Destination"}</strong><span>${visa[currentLanguage]}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "الخدمة" : "Service"}</strong><span>${selectedService ? selectedService[currentLanguage] : (currentLanguage === "ar" ? "غير محددة" : "Not selected")}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "نوع التأشيرة" : "Visa type"}</strong><span>${guide?.type?.[currentLanguage] || visaType[currentLanguage]}</span></div><div class="requirement-card"><strong>${securityLabel}</strong><span>${visa.security[currentLanguage]}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "السعر" : "Price"}</strong><span>${displayedPrice}</span></div><div class="requirement-card"><strong>${currentLanguage === "ar" ? "مدة التنفيذ" : "Processing time"}</strong><span>${guide?.time?.[currentLanguage] || visa.time[currentLanguage]}</span></div>${details}`;
     }
 
+    fillDestinations();
     fillNationalities();
     fillServices();
+    updateResidencyUpload();
     destinationSelect.addEventListener("change", () => { fillServices(); renderRequirements(); });
+    nationalitySelect.addEventListener("change", () => { fillServices(); updateResidencyUpload(); renderRequirements(); });
     serviceSelect.addEventListener("change", () => { fillServices(); renderRequirements(); });
     birthYearInput.addEventListener("input", renderRequirements);
+    document.addEventListener("redstar:language-changed", () => {
+        fillDestinations();
+        fillNationalities();
+        fillServices();
+        updateResidencyUpload();
+        renderRequirements();
+    });
     wizard.querySelectorAll("[data-next-step]").forEach((button) => button.addEventListener("click", () => {
         if (Number(button.dataset.nextStep) === 2 && (!destinationSelect.value || !nationalitySelect.value || !serviceSelect.value || (birthYearInput.required && !birthYearInput.value))) {
             status.textContent = language() === "ar" ? "اختر الوجهة والجنسية والخدمة أولاً." : "Choose a destination, nationality, and service first.";
@@ -1141,6 +1218,13 @@ function setupVisaWizard() {
         const phone = document.getElementById("visa-phone")?.value?.trim() || "";
         const email = document.getElementById("visa-email")?.value?.trim() || "";
         const notes = document.getElementById("visa-notes")?.value?.trim() || "";
+        const attachmentNote = currentLanguage === "ar"
+            ? residencyInput.required
+                ? "\n• *المرفقات المطلوب إرسالها في واتساب:* صورة الجواز والإقامة المصرية."
+                : "\n• *المرفق المطلوب إرساله في واتساب:* صورة الجواز."
+            : residencyInput.required
+                ? "\n• *Documents to attach in WhatsApp:* passport and Egyptian residency images."
+                : "\n• *Document to attach in WhatsApp:* passport image.";
 
         const message = currentLanguage === "ar"
             ? `*طلب تأشيرة جديد (RedStar Travel)* 📄\n\n• *الوجهة:* ${selectedVisa?.ar || destinationSelect.value}\n• *الخدمة:* ${selectedService?.ar || serviceSelect.value}\n• *الجنسية:* ${nationalitySelect.options[nationalitySelect.selectedIndex]?.text || "-"}\n${phone ? `• *الهاتف:* ${phone}\n` : ""}${email ? `• *البريد:* ${email}\n` : ""}${birthYearInput.value ? `• *سنة الميلاد:* ${birthYearInput.value}\n` : ""}${notes ? `• *ملاحظات:* ${notes}\n` : ""}\n_أرجو تزويدي بالمتطلبات والأسعار ومدة التنفيذ._`
@@ -1150,7 +1234,7 @@ function setupVisaWizard() {
             ? "تم تجهيز الطلب. ستفتح محادثة واتساب الآن..."
             : "Your request is ready. WhatsApp chat is opening now...";
 
-        openWhatsAppMessage(message);
+        openWhatsAppMessage(`${message}${attachmentNote}`);
     });
 }
 

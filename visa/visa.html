@@ -80,8 +80,8 @@
                         <form id="visa-order-form" class="form-grid wizard-form-grid" enctype="multipart/form-data">
                             <label class="input-box"><span data-i18n="visa_name_label">Full name</span><input id="visa-name" name="name" required maxlength="100" autocomplete="name"></label>
                             <label class="input-box"><span data-i18n="visa_phone_label">Phone / WhatsApp</span><input id="visa-phone" name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
-                            <label class="input-box"><span data-i18n="visa_address_label">Address</span><input id="visa-address" name="address" required maxlength="180" autocomplete="street-address"></label>
                             <label class="input-box"><span data-i18n="visa_passport_label">Passport image</span><input name="passport" type="file" accept="image/jpeg,image/png,application/pdf" required></label>
+                            <label class="input-box" id="visa-residency-box" hidden><span data-i18n="visa_residency_label">Egyptian Residency Image</span><input id="visa-residency-image" name="egyptResidency" type="file" accept="image/jpeg,image/png,application/pdf"></label>
                             <label class="input-box full"><span data-i18n="visa_notes_label">Additional notes</span><textarea name="notes" rows="3" maxlength="500"></textarea></label>
                             <div class="full wizard-form-actions"><button class="wizard-back" type="button" data-prev-step="2" data-i18n="visa_back">Back</button><button class="button button-primary" type="submit" data-i18n="visa_submit">Send visa application</button></div>
                             <p class="wizard-status full" id="visa-order-status" role="status"></p>
@@ -106,6 +106,6 @@
         </div>
     </footer>
 
-    <script src="../js/main.js?v=20261004-performance"></script>
+    <script src="../js/main.js?v=20261214-turkey-visa"></script>
 </body>
 </html>
